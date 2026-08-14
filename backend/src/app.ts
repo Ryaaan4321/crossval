@@ -16,8 +16,8 @@ export const createApp = (): Application => {
   if (process.env.NODE_ENV !== 'test') {
     app.use(morgan('dev'));
   }
-  app.get('/health', (_req, res) => {
-    res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+  app.get(['/', '/health'], (_req, res) => {
+    res.status(200).json({ status: 'ok', service: 'crossval-backend', timestamp: new Date().toISOString() });
   });
   app.use('/api', routes);
   app.use(notFoundMiddleware);
