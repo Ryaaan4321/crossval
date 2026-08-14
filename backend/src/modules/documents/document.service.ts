@@ -3,6 +3,7 @@ import { computeDocument } from './document.calculation.js';
 import { ApiError } from '../../utils/ApiError.js';
 import type { CreateDocumentInput, UpdateDocumentInput } from './document.validation.js';
 import type { DocumentDoc } from './document.model.js';
+
 export const documentService = {
   create: async (userId: string, input: CreateDocumentInput): Promise<DocumentDoc> => {
     const repo = documentRepository.withOwner(userId);
@@ -10,8 +11,8 @@ export const documentService = {
     return repo.create({
       title: input.title,
       customer: input.customer,
-      issueDate: input.issueDate,
-      status: 'draft', 
+      issueDate: new Date(input.issueDate),
+      status: 'draft',
       lineItems,
       totals,
     });
@@ -40,7 +41,7 @@ export const documentService = {
     const updatePayload: Record<string, unknown> = {};
     if (input.title !== undefined) updatePayload.title = input.title;
     if (input.customer !== undefined) updatePayload.customer = input.customer;
-    if (input.issueDate !== undefined) updatePayload.issueDate = input.issueDate;
+    if (input.issueDate !== undefined) updatePayload.issueDate = new Date(input.issueDate);
     if (input.lineItems !== undefined) {
       const { lineItems, totals } = safeCompute(input.lineItems);
       updatePayload.lineItems = lineItems;
@@ -80,7 +81,7 @@ export const documentService = {
     return repo.create({
       title: `${existing.title} (Copy)`,
       customer: existing.customer,
-      issueDate: new Date().toISOString().split('T')[0],
+      issueDate: new Date(),
       status: 'draft',
       lineItems,
       totals,
@@ -97,6 +98,7 @@ export const documentService = {
     await repo.deleteById(documentId);
   },
 };
+
 function safeCompute(lineItems: CreateDocumentInput['lineItems']) {
   try {
     return computeDocument(lineItems);
