@@ -1,10 +1,7 @@
 import { getToken, clearToken } from './auth';
 import type { ApiResponse } from './type';
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ||
-  process.env.API_URL ||
-  'http://localhost:5000/api';
+const API_BASE = 'http://crossval-3hcl.onrender.com/api'
 
 export class ApiClientError extends Error {
   constructor(public status: number, message: string, public details?: unknown) {
