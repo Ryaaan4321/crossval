@@ -3,7 +3,6 @@ import type { ApiResponse } from './type';
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ||
-  process.env.API_URL ||
   'https://crossval-3hcl.onrender.com/api';
 
 export class ApiClientError extends Error {
